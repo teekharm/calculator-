@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Calculator</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-300 flex flex-col items-center justify-center h-screen">
+    <div class="bg-white w-120 rounded-2xl p-4 flex flex-col gap-4 shadow-2xl">
+        <div class="flex items-center justify-between px-4">
+            <button class="w-10 shadow-xl" id="toggleMode"> <img src="Assets/icons8-light-mode-78.png"></button>
+            <h1 class="font-bold text-2xl">Calculator</h1>
+        </div>
+       <div id="display" class="text-end px-4 py-4 text-4xl font-bold rounded-2xl" style="box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.300) , inset -3px -3px 6px rgb(0, 0, 0, 0.300);">0</div>
+       <div class="grid grid-cols-4 gap-4 pt-5 text-2xl font-bold">
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(7)">7</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(8)">8</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(9)">9</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="setOperator('/')">/</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(4)">4</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(5)">5</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(6)">6</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="setOperator('*')">x</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(1)">1</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(2)">2</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(3)">3</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="setOperator('+')">+</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendNumber(0)">0</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="appendDecimal()">.</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="calculate()">=</button>
+        <button class="bg-gray-300 p-4 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="setOperator('-')">-</button>
+
+        <button class="bg-red-500 text-white w-112 p-6 flex items-center justify-center rounded-xl" style="box-shadow: 3px 3px 6px rgb(0, 0, 0, 0.300)"onclick="clearDisplay()">CLEAR</button>
+       
+       </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
